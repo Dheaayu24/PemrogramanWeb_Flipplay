@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay - Katalog Media</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">F</span>
+        <span>FlipPlay</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Beranda</a>
+        <a href="creator-studio.html" id="creator-studio-menu" class="nav-link hidden">Creator Studio</a>
+        <span id="nav-user-info" class="nav-user hidden">
+          <span id="nav-user-name"></span>
+          <span id="nav-user-role" class="role-badge"></span>
+        </span>
+        <a href="login.html" id="nav-login-link" class="nav-link">Login</a>
+        <a href="register.html" id="nav-register-link" class="btn btn-primary btn-sm">Daftar</a>
+        <button type="button" id="nav-logout-btn" class="btn btn-secondary btn-sm hidden">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Jelajahi Katalog FlipPlay</h1>
+        <p>Temukan koleksi anime, manga, light novel, dan hiburan favoritmu langsung dari FlipPlay REST API.</p>
+      </div>
+      <form id="search-form" class="search-bar">
+        <input type="text" id="search-input" placeholder="Cari judul media..." aria-label="Cari judul media">
+        <button type="submit" class="btn btn-primary">Cari</button>
+        <button type="button" id="reset-search-btn" class="btn btn-secondary hidden">Reset</button>
+      </form>
+    </section>
+
+    <div id="page-alert" class="hidden" role="alert"></div>
+
+    <div id="status-message" class="status-bar hidden">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="status-text">Memuat data media...</span>
+    </div>
+
+    <section id="media-list" class="media-grid" aria-live="polite"></section>
+
+    <div id="empty-state" class="empty-state hidden">
+      <h3>Konten tidak ditemukan</h3>
+      <p>Belum ada media yang sesuai dengan pencarianmu.</p>
+    </div>
+
+    <nav id="pagination" class="pagination" aria-label="Pagination katalog"></nav>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      FlipPlay Demo Modul 6 &mdash; Integrasi Frontend, Dokumentasi &amp; Deployment
+    </div>
+  </footer>
+
+  <div id="media-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button type="button" id="modal-close-btn" class="modal-close" aria-label="Tutup">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
